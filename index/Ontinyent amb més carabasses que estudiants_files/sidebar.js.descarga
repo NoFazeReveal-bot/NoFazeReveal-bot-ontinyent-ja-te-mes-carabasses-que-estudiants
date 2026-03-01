@@ -1,0 +1,69 @@
+(function ($) {
+    
+    $(document).ready(function () {
+        /* sidebar / searcher */
+$(".sidebar #btn-search-in-web").on("click", function (e) {
+    if ($(".sidebar #search-in-web").val() === "") {
+        e.preventDefault();
+        Materialize.toast(getMessageWarning("Debe introducir algun dato a buscar."), 4000);
+    }
+    else{
+        $("#form-search-in-web").submit();
+    }
+});/* banners zone */
+$(".banners-zone .btd-bz- a").activateBanners();/* banners zone */
+$(".banners-zone .btd-bz- a").activateBanners();/* last four post *//* gallery *//* facebook *//* banners zone */
+$(".banners-zone .btd-bz- a").activateBanners();/* banners zone */
+$(".banners-zone .btd-bz- a").activateBanners();/* gallery *//* gallery *//* banners zone */
+$(".banners-zone .btd-bz- a").activateBanners();/* banners zone */
+$(".banners-zone .btd-bz- a").activateBanners();/* gallery *//* video iframe *//* gallery *//* gallery */
+    });
+    function getMessageSuccess(cad) {
+            return "<span style='color: #80ef80;'>" + cad + "</span>";
+        }
+        function getMessageDanger(cad) {
+            return "<span style='color: #ff0606;'>" + cad + "</span>";
+        }
+        function getMessageWarning(cad) {
+            return "<span style='color: #ffc206;'>" + cad + "</span>";
+        }
+    /* sidebar searcher */
+/* banners */
+$.fn.activateBanners = function () {
+    $(this).off("click");
+    $(this).on("click", function (e) {
+        $.post("/banner/api/click/", {id: $(this).attr("data-id")});
+    });
+};/* banners */
+$.fn.activateBanners = function () {
+    $(this).off("click");
+    $(this).on("click", function (e) {
+        $.post("/banner/api/click/", {id: $(this).attr("data-id")});
+    });
+};/* last four post */
+/* gallery *//* facebook *//* banners */
+$.fn.activateBanners = function () {
+    $(this).off("click");
+    $(this).on("click", function (e) {
+        $.post("/banner/api/click/", {id: $(this).attr("data-id")});
+    });
+};/* banners */
+$.fn.activateBanners = function () {
+    $(this).off("click");
+    $(this).on("click", function (e) {
+        $.post("/banner/api/click/", {id: $(this).attr("data-id")});
+    });
+};/* gallery *//* gallery *//* banners */
+$.fn.activateBanners = function () {
+    $(this).off("click");
+    $(this).on("click", function (e) {
+        $.post("/banner/api/click/", {id: $(this).attr("data-id")});
+    });
+};/* banners */
+$.fn.activateBanners = function () {
+    $(this).off("click");
+    $(this).on("click", function (e) {
+        $.post("/banner/api/click/", {id: $(this).attr("data-id")});
+    });
+};/* gallery *//* video iframe *//* gallery *//* gallery */
+})(jQuery);

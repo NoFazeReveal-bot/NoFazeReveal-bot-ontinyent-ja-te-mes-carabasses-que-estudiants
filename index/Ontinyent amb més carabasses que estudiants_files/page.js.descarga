@@ -1,0 +1,155 @@
+(function () {
+    var CtrlBanners = function(){
+        var self = this;
+        self.web = {
+            banners: $(".banners-zone a")
+        }
+
+        function clickInBanner(e){
+            if($(this).attr('data-id')){
+                $.post("/banner/api/click/", {id:$(this).attr("data-id")});
+            }
+        }
+
+        function init(){
+            if(self.web.banners.length){
+                self.web.banners.each(function(){
+                    $(this).on("click", clickInBanner);
+                })
+            }
+        }
+
+        init();
+
+    }
+    new CtrlBanners();
+	const CtrlBannersWithViews = function(){
+        const Web = {
+            banners: document.querySelectorAll(".banners-zone a")
+        }
+        function init(){
+            if(Web.banners.length){
+                let elems = {width: document.body.clientWidth, ids:[]}
+                Web.banners.forEach(function(elem){
+                    elems.ids.push(elem.getAttribute("data-id"))
+                })
+                $.post("/banner/api/views/", elems);
+            }
+        }
+        init();
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+        new CtrlBannersWithViews();
+    });
+    var empnet = function () {
+        var self = this;
+        self.mStore = localStorage;
+        self.set = function (key, value) {
+            self.mStore[key] = value;
+        };
+        self.get = function (key) {
+            return self.mStore[key];
+        };
+        self.save = function () {
+            localStorage = self.mStore;
+        };
+        self.cookiesAcept = function () {
+            if (self.mStore["cookiesAcept"] !== undefined) {
+                if (self.mStore["cookiesAcept"] === "true") {
+                    return true;
+                } else {
+                    return false;
+                }
+            } else {
+                self.mStore["cookiesAcept"] = false;
+                return false;
+            }
+        };
+    };
+    window.empnet = new empnet();
+})();
+(function ($) {
+    $.fn.activateButtonScrollTop = function (off_, dur_) {
+        var offset = off_, duration = dur_, move = duration + (duration / 2), self = this;
+        $(window).scroll(function () {
+            if ($(this).scrollTop() > offset) {
+                $(self).fadeIn(duration);
+            }
+            else {
+                $(self).fadeOut(duration);
+            }
+        });
+        $(self).click(function (ev) {
+            ev.preventDefault();
+            $("html, body").animate({scrollTop: 0}, move);
+        });
+        return this;
+    };
+    
+    $(document).ready(function () {
+        
+        $("#back-to-top").activateButtonScrollTop(200, 500);
+        
+        /* menu superior */
+$('.button-collapse').sideNav();
+/*
+heightMenu();
+window.addEventListener('resize', function () {
+    heightMenu();
+});*/
+        
+        if (!window.empnet.cookiesAcept()) {
+    function closeCookie() {
+        $("#cookies").fadeOut(400);
+        window.empnet.mStore.cookiesAcept = "true";
+        window.empnet.save();
+        $("#cookies div.btn").off("click", closeCookie);
+    }
+    $("#cookies div.btn").on("click", closeCookie);
+    $("#cookies").fadeIn(400);
+}
+        
+        /* jQuery container sidebar */
+        
+        
+        
+    });
+    $.ajaxSetup({
+        beforeSend: function (xhr, settings) {
+            function getCookie(name) {
+                var cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    var cookies = document.cookie.split(';');
+                    for (var i = 0; i < cookies.length; i++) {
+                        var cookie = jQuery.trim(cookies[i]);
+                        // Does this cookie string begin with the name we want?
+                        if (cookie.substring(0, name.length + 1) == (name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+            if (!(/^http:.*/.test(settings.url) || /^https:.*/.test(settings.url))) {
+                // Only send the token to relative URLs i.e. locally.
+                xhr.setRequestHeader("X-CSRFToken", getCookie('csrftoken'));
+            }
+        }
+    });
+})(jQuery);
+
+
+
+/* menu superior */
+function heightMenu() {
+    if (window.outerWidth < 968) {
+        $("nav").height($(".brand-logo img").height() + "px");
+    }
+    else {
+        $("nav").height("110px");
+    }
+}
+
+/* javascript container sidebar */
+
